@@ -13,7 +13,7 @@ const lastNames = [
 
 const domains = [
   'gmail.com', 'yahoo.com', 'outlook.com', 'hotmail.com', 'rediffmail.com',
-  'tcs.com', 'infosys.com', 'wipro.com', 'zoho.com', 'mail.com'
+  'tcs.com', 'infosys.com', 'wipro.com', 'zoho.com', 'mail.com',"quicksell.org"
 ];
 
 const agents = [

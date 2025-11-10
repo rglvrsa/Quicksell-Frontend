@@ -13,10 +13,14 @@ function CustomersTable() {
 
 
 
+
+
   // Initialize Lenis once and keep in a ref (avoid re-instantiating on every render)
   const lenisRef = useRef(null);
   useEffect(() => {
-    lenisRef.current = new Lenis();
+    lenisRef.current = new Lenis({
+      // Lenis options - prevent it from intercepting elements with data-lenis-prevent
+    });
 
     let rafId = null;
     const loop = (time) => {
@@ -56,53 +60,32 @@ function CustomersTable() {
   const tableBodyRef = useRef(null);
   const scrollTimeoutRef = useRef(null);
 
-
+  // Intercept wheel and touch events on the table-wrapper to prevent Lenis hijacking
   useEffect(() => {
     const el = tableBodyRef.current;
     if (!el) return;
 
-    const onWheel = (e) => {
+    const handleWheelCapture = (e) => {
+      // Check if the scrollable element can actually scroll
       if (el.scrollHeight > el.clientHeight) {
-        e.stopPropagation();
+        // Stop this event from bubbling up to Lenis
+        e.stopImmediatePropagation();
       }
     };
 
-    const onTouch = (e) => {
+    const handleTouchCapture = (e) => {
       if (el.scrollHeight > el.clientHeight) {
-        e.stopPropagation();
+        e.stopImmediatePropagation();
       }
     };
 
-    const onEnter = () => {
-      try {
-        if (lenisRef.current && typeof lenisRef.current.stop === 'function') {
-          lenisRef.current.stop();
-        }
-      } catch (err) {
-        // ignore if API not present
-      }
-    };
-
-    const onLeave = () => {
-      try {
-        if (lenisRef.current && typeof lenisRef.current.start === 'function') {
-          lenisRef.current.start();
-        }
-      } catch (err) {
-        // ignore
-      }
-    };
-
-    el.addEventListener('wheel', onWheel, { passive: true });
-    el.addEventListener('touchmove', onTouch, { passive: true });
-    el.addEventListener('mouseenter', onEnter);
-    el.addEventListener('mouseleave', onLeave);
+    // Use capture phase to intercept before Lenis does
+    el.addEventListener('wheel', handleWheelCapture, { capture: true, passive: true });
+    el.addEventListener('touchmove', handleTouchCapture, { capture: true, passive: true });
 
     return () => {
-      el.removeEventListener('wheel', onWheel);
-      el.removeEventListener('touchmove', onTouch);
-      el.removeEventListener('mouseenter', onEnter);
-      el.removeEventListener('mouseleave', onLeave);
+      el.removeEventListener('wheel', handleWheelCapture, { capture: true });
+      el.removeEventListener('touchmove', handleTouchCapture, { capture: true });
     };
   }, []);
 
@@ -325,7 +308,7 @@ function CustomersTable() {
             <div className="empty-state-text">No customers found matching your search</div>
           </div>
         ) : (
-          <div className="table-wrapper" ref={tableBodyRef} style={{ overflowY: 'scroll', maxHeight: '70vh', position: 'relative', willChange: 'scroll-position', contain: 'layout style paint' }}>
+          <div className="table-wrapper" ref={tableBodyRef} data-lenis-prevent style={{ overflowY: 'scroll', maxHeight: '70vh', position: 'relative', willChange: 'scroll-position', contain: 'layout style paint' }}>
             {/* Header table with sticky header */}
             <table className="customers-table" style={{ borderCollapse: 'collapse', width: '100%', position: 'sticky', top: 0, zIndex: 10 }}>
               <colgroup>
