@@ -1,0 +1,55 @@
+#navbar {   
+    font-family: 'ab', sans-serif;
+    width:100vw;
+    padding-right: 4vw;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgba(229, 255, 31, 0.671);
+    transition: background-color 0.3s ease;
+    backdrop-filter: blur(10px);
+    position: fixed;
+    z-index: 1000;
+    top: 0;  
+    
+}
+
+#navleft {
+    margin-left: 0.65vw;    
+}
+#navleft img{
+    width:15vw;
+    height:auto
+}
+#navright {
+    display: flex;
+    font-size:1.68vw;      
+    width:12vw;    
+    margin-left: 10vw;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+#navright #socials {    
+    display: flex;
+    align-items: center;
+    gap: 24px;
+
+}
+.facebook, .linkedin, .instagram {
+    padding: 10px;    
+    color: rgb(33, 33, 33);    
+    cursor: pointer;
+    font-weight: 600;
+}
+
+#dark-mode-toggle {
+    background: #1d1d1d;
+    border: none;    
+    font-size: 1.2vw;
+    cursor: pointer;
+    padding: 8px 12px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
